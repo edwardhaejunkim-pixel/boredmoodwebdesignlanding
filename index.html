@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boredmood Studio — Premium Web Design & Digital Experiences</title>
+  <meta name="description"
+    content="Boredmood Studio crafts high-end websites and digital experiences that convert. Web design, brand identity, UI/UX, and full-stack development.">
+  <meta property="og:title" content="Boredmood Studio — Premium Web Design">
+  <meta property="og:description" content="High-end websites and digital experiences that convert.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://boredmood.studio">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Cursor glow (hidden in V3) -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="pill">B</span>
+        <span class="logo-accent">BOREDMOOD</span>.STUDIO
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Work</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#testimonials">Clients</a></li>
+        <li><a href="#contact" class="nav-cta">Start Project →</a></li>
+      </ul>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section id="hero">
+    <div class="hero-content">
+      <p class="hero-tag reveal">
+        <span class="status-dot"></span>
+        Web Design Studio // Currently Accepting Projects
+      </p>
+      <h1 class="hero-title reveal">
+        We design digital<br>
+        spaces that feel<br>
+        like the future.
+      </h1>
+      <p class="hero-sub reveal">
+        High-converting, visually stunning experiences —<br class="hide-mobile">
+        crafted for brands that refuse to blend in.
+      </p>
+      <div class="hero-actions reveal">
+        <a href="#contact" class="btn btn-primary btn-lg">Start a Project <span class="btn-arrow">→</span></a>
+        <a href="#portfolio" class="btn btn-lg">View Work</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat">
+          <span class="stat-num">50+</span>
+          <span class="stat-label">Projects</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">98%</span>
+          <span class="stat-label">Satisfaction</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">3x</span>
+          <span class="stat-label">Conversion</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES ========== -->
+  <section id="services">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <h2 class="section-title">Services</h2>
+        <span class="section-count">04 capabilities</span>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal" id="service-web-design">
+          <div class="service-meta">
+            <div class="service-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+            </div>
+            <span class="service-index">01</span>
+          </div>
+          <h3>Web Design</h3>
+          <p>Custom, pixel-perfect websites that captivate visitors and drive conversions. No templates. No shortcuts.
+          </p>
+          <span class="service-arrow">→</span>
+        </div>
+        <div class="service-card reveal" id="service-brand">
+          <div class="service-meta">
+            <div class="service-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+            <span class="service-index">02</span>
+          </div>
+          <h3>Brand Identity</h3>
+          <p>Logo systems, color palettes, and visual languages that make your brand unforgettable across every
+            touchpoint.</p>
+          <span class="service-arrow">→</span>
+        </div>
+        <div class="service-card reveal" id="service-uiux">
+          <div class="service-meta">
+            <div class="service-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+            </div>
+            <span class="service-index">03</span>
+          </div>
+          <h3>UI/UX Design</h3>
+          <p>Research-driven interfaces that feel intuitive. We obsess over every interaction so your users don't have
+            to think.</p>
+          <span class="service-arrow">→</span>
+        </div>
+        <div class="service-card reveal" id="service-dev">
+          <div class="service-meta">
+            <div class="service-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <span class="service-index">04</span>
+          </div>
+          <h3>Development</h3>
+          <p>Lightning-fast, SEO-optimized, and built to scale. React, Next.js, and modern stacks that perform under
+            pressure.</p>
+          <span class="service-arrow">→</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PORTFOLIO ========== -->
+  <section id="portfolio">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <h2 class="section-title">Selected Work</h2>
+        <span class="section-count">05 projects</span>
+      </div>
+      <div class="portfolio-grid">
+        <div class="portfolio-item portfolio-large portfolio-live reveal" id="project-1">
+          <div class="portfolio-iframe-wrap">
+            <iframe src="examples/mars-landing.html" loading="lazy" sandbox="allow-scripts"
+              title="MARS — The Next Frontier"></iframe>
+          </div>
+          <div class="portfolio-overlay portfolio-overlay-live">
+            <div class="portfolio-live-badge"><span class="status-dot"></span> Client Work</div>
+            <span class="portfolio-category">Web Design + 3D Development</span>
+            <h3>MARS — The Next Frontier</h3>
+            <p>Editorial landing page with custom Three.js GLSL globe, grunge topography footer, and interactive
+              parallax.</p>
+            <a href="examples/mars-landing.html" class="portfolio-link">View Project →</a>
+          </div>
+        </div>
+        <div class="portfolio-item portfolio-live reveal" id="project-gameboy">
+          <div class="portfolio-iframe-wrap">
+            <iframe src="examples/gameboy-ui.html" loading="lazy" sandbox="allow-scripts"
+              title="VARIANT /// INFINITE UI — Game Boy Edition"></iframe>
+          </div>
+          <div class="portfolio-overlay portfolio-overlay-live">
+            <div class="portfolio-live-badge"><span class="status-dot"></span> Client Work</div>
+            <span class="portfolio-category">Creative Development + Retro UI</span>
+            <h3>VARIANT /// Infinite UI</h3>
+            <p>Game Boy–inspired generative design tool with pixel canvas animation, toolbar, and infinite scroll card
+              spawner.</p>
+            <a href="examples/gameboy-ui.html" class="portfolio-link">View Project →</a>
+          </div>
+        </div>
+        <div class="portfolio-item portfolio-live reveal" id="project-offramp">
+          <div class="portfolio-iframe-wrap">
+            <iframe src="examples/offramp-protocol.html" loading="lazy" sandbox="allow-scripts"
+              title="Offramp Protocol — USDC-INR Settlement"></iframe>
+          </div>
+          <div class="portfolio-overlay portfolio-overlay-live">
+            <div class="portfolio-live-badge"><span class="status-dot"></span> Client Work</div>
+            <span class="portfolio-category">Web3 + Fintech UI</span>
+            <h3>Offramp Protocol</h3>
+            <p>USDC-to-INR crypto settlement landing with radar HUD, live rate converter, and conic-gradient scanner
+              animation.</p>
+            <a href="examples/offramp-protocol.html" class="portfolio-link">View Project →</a>
+          </div>
+        </div>
+        <div class="portfolio-item portfolio-live portfolio-interactive reveal" id="project-dmx">
+          <div class="portfolio-iframe-wrap">
+            <iframe src="examples/dmx-controller.html" loading="lazy" sandbox="allow-scripts"
+              title="TE-DMX Field Controller"></iframe>
+          </div>
+          <div class="portfolio-overlay portfolio-overlay-live">
+            <div class="portfolio-live-badge"><span class="status-dot"></span> Interactive</div>
+            <span class="portfolio-category">Hardware UI + Three.js</span>
+            <h3>DMX Field Controller</h3>
+            <p>Skeuomorphic lighting console with draggable faders, spring-return joystick encoders, LED toggles, and
+              live waveform display.</p>
+            <a href="examples/dmx-controller.html" class="portfolio-link">View Project →</a>
+          </div>
+        </div>
+        <div class="portfolio-item portfolio-live reveal" id="project-nullobj">
+          <div class="portfolio-iframe-wrap">
+            <iframe src="examples/null-object.html" loading="lazy" sandbox="allow-scripts"
+              title="NULL_OBJECT // ARTIFACT"></iframe>
+          </div>
+          <div class="portfolio-overlay portfolio-overlay-live">
+            <div class="portfolio-live-badge"><span class="status-dot"></span> Client Work</div>
+            <span class="portfolio-category">Brutalist + Fashion Commerce</span>
+            <h3>NULL_OBJECT</h3>
+            <p>Brutalist product page with canvas distortion grid, parallax product photography, color-blocked data
+              cells, and Archivo Black typography.</p>
+            <a href="examples/null-object.html" class="portfolio-link">View Project →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROCESS ========== -->
+  <section id="process">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <h2 class="section-title">Process</h2>
+        <span class="section-count">04 phases</span>
+      </div>
+      <div class="process-timeline">
+        <div class="process-step reveal" id="step-discover">
+          <div class="process-num">01</div>
+          <div class="process-content">
+            <h3>Discover</h3>
+            <p>We deep-dive into your brand, audience, and goals. Strategy before pixels.</p>
+          </div>
+        </div>
+        <div class="process-step reveal" id="step-design">
+          <div class="process-num">02</div>
+          <div class="process-content">
+            <h3>Design</h3>
+            <p>High-fidelity mockups and interactive prototypes. You see it before we build it.</p>
+          </div>
+        </div>
+        <div class="process-step reveal" id="step-develop">
+          <div class="process-num">03</div>
+          <div class="process-content">
+            <h3>Develop</h3>
+            <p>Clean, performant code. Responsive on every device. Optimized for speed and SEO.</p>
+          </div>
+        </div>
+        <div class="process-step reveal" id="step-launch">
+          <div class="process-num">04</div>
+          <div class="process-content">
+            <h3>Launch</h3>
+            <p>We go live together. Post-launch support, analytics setup, and iteration.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section id="testimonials">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <h2 class="section-title">Client Feedback</h2>
+        <span class="section-count">03 reviews</span>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal" id="testimonial-1">
+          <div class="testimonial-stars">★★★★★</div>
+          <blockquote>
+            "They completely transformed our online presence. Within a month of launch, our leads tripled. The design is
+            absolutely stunning."
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar">JR</div>
+            <div>
+              <strong>Jordan Rivera</strong>
+              <span>CEO, Luxe Realty</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal" id="testimonial-2">
+          <div class="testimonial-stars">★★★★★</div>
+          <blockquote>
+            "Working with Boredmood felt like having a creative partner, not just a vendor. They understood our vision
+            from day one and elevated it beyond what we imagined."
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar">SK</div>
+            <div>
+              <strong>Suki Kimura</strong>
+              <span>Founder, Kinto Ceramics</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal" id="testimonial-3">
+          <div class="testimonial-stars">★★★★★</div>
+          <blockquote>
+            "Our dashboard went from clunky to beautiful. Users actually enjoy looking at their data now. That's a
+            first."
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar">MA</div>
+            <div>
+              <strong>Marcus Allen</strong>
+              <span>CTO, Nōva Analytics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA / CONTACT ========== -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="cta-wrapper reveal">
+        <p class="mono-tag" style="margin-bottom: 16px;">
+          <span class="status-dot"></span>&nbsp; Ready to start
+        </p>
+        <h2 class="cta-title">Let's build something<br>extraordinary</h2>
+        <p class="cta-sub">Tell us about your project. We'll get back to you within 24 hours.</p>
+        <div class="cta-actions">
+          <a href="mailto:edward@boredmood.studio" class="btn btn-primary btn-lg" id="cta-email">edward@boredmood.studio
+            <span class="btn-arrow">→</span></a>
+        </div>
+        <p class="cta-hint">or DM us — we're always online</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <span class="pill">B</span>
+            <span class="logo-accent">BORED</span>MOOD
+          </a>
+          <p>Crafting digital experiences that move people.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Studio</h4>
+            <a href="#services">Services</a>
+            <a href="#portfolio">Work</a>
+            <a href="#process">Process</a>
+          </div>
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <a href="mailto:edward@boredmood.studio">Email</a>
+            <a href="https://twitter.com/boredmood" target="_blank" rel="noopener">Twitter / X</a>
+            <a href="https://instagram.com/boredmood" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Boredmood Studio. All rights reserved.</p>
+        <div class="footer-status">
+          <span class="status-dot"></span>
+          System Status: Online
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

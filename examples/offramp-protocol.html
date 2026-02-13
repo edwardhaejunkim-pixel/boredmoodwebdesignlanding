@@ -1,0 +1,675 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offramp // USDC-INR</title>
+    <style>
+        :root {
+            --bg-deep: #000000;
+            --bg-panel: #0a0a0a;
+            --text-primary: #ffffff;
+            --text-secondary: #666666;
+            --text-tertiary: #444444;
+            --accent-lime: #D4FF00;
+            --accent-glow: rgba(212, 255, 0, 0.4);
+            --border-dim: #222222;
+            --border-dash: #333333;
+            --font-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono: "Space Mono", "Courier New", monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .label-technical {
+            font-family: var(--font-main);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .value-mono {
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+        }
+
+        .grid-line-v {
+            border-right: 1px dashed var(--border-dim);
+            height: 100%;
+        }
+
+        .grid-line-h {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            border-bottom: 1px dashed var(--border-dim);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 24px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            mix-blend-mode: exclusion;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.03em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo::before {
+            content: '';
+            display: block;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-lime);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-lime);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-item {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: var(--text-primary);
+        }
+
+        .cta-small {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-small:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        main {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            height: 100%;
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+            max-width: 1400px;
+            padding: 0 40px;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-text {
+            position: relative;
+        }
+
+        h1 {
+            font-size: 82px;
+            line-height: 0.9;
+            margin-bottom: 32px;
+            background: linear-gradient(180deg, #fff 0%, #aaa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-sub {
+            font-size: 18px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            max-width: 400px;
+            margin-bottom: 48px;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 48px;
+            padding-top: 32px;
+            border-top: 1px dashed var(--border-dim);
+        }
+
+        .stat-block h4 {
+            font-size: 32px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .converter-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .radar-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 1px solid var(--border-dim);
+        }
+
+        .radar-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            border: 1px solid var(--border-dim);
+        }
+
+        .ring-1 {
+            width: 80%;
+            height: 80%;
+            border-style: dashed;
+            opacity: 0.5;
+        }
+
+        .ring-2 {
+            width: 60%;
+            height: 60%;
+            border-color: #333;
+        }
+
+        .ring-3 {
+            width: 40%;
+            height: 40%;
+            border-color: #222;
+            background: radial-gradient(circle, #0a0a0a 0%, #000 100%);
+        }
+
+        .acid-arc {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(from 230deg,
+                    transparent 0%,
+                    transparent 40%,
+                    rgba(212, 255, 0, 0.1) 60%,
+                    var(--accent-lime) 80%,
+                    transparent 100%);
+            mask-image: radial-gradient(transparent 62%, black 63%);
+            -webkit-mask-image: radial-gradient(transparent 62%, black 63%);
+            opacity: 0.8;
+            filter: blur(8px);
+            animation: pulse-rotate 8s infinite linear;
+        }
+
+        .acid-arc-sharp {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(from 230deg,
+                    transparent 0%,
+                    transparent 40%,
+                    rgba(212, 255, 0, 0.0) 60%,
+                    var(--accent-lime) 80%,
+                    transparent 100%);
+            mask-image: radial-gradient(transparent 68%, black 69%);
+            -webkit-mask-image: radial-gradient(transparent 68%, black 69%);
+            opacity: 1;
+            animation: pulse-rotate 8s infinite linear;
+        }
+
+        @keyframes pulse-rotate {
+            0% {
+                transform: rotate(0deg);
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: rotate(360deg);
+                opacity: 0.6;
+            }
+        }
+
+        .converter-card {
+            position: relative;
+            z-index: 2;
+            width: 320px;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid #333;
+            border-radius: 24px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .currency-input {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-size: 32px;
+            font-weight: 500;
+            width: 100%;
+            font-family: var(--font-mono);
+            outline: none;
+        }
+
+        .currency-input::placeholder {
+            color: #333;
+        }
+
+        .currency-badge {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            background: #111;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid #333;
+        }
+
+        .divider-icon {
+            display: flex;
+            justify-content: center;
+            color: var(--text-tertiary);
+            font-size: 12px;
+            margin: -8px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .divider-line {
+            width: 1px;
+            height: 20px;
+            background: var(--border-dim);
+        }
+
+        .btn-primary {
+            background: var(--accent-lime);
+            color: black;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 20px var(--accent-glow);
+            transform: scale(1.02);
+        }
+
+        .btn-arrow {
+            width: 20px;
+            height: 20px;
+            background: black;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-lime);
+            font-size: 10px;
+        }
+
+        .hud-label {
+            position: absolute;
+            color: var(--text-secondary);
+            font-size: 9px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .hl-top {
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .hl-right {
+            top: 50%;
+            right: -20px;
+            transform: translateY(-50%) rotate(90deg);
+        }
+
+        .hl-bottom {
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .hl-left {
+            top: 50%;
+            left: -20px;
+            transform: translateY(-50%) rotate(-90deg);
+        }
+
+        .scanner {
+            position: absolute;
+            width: 50%;
+            height: 1px;
+            background: var(--accent-lime);
+            top: 50%;
+            left: 50%;
+            transform-origin: 0 0;
+            animation: scan 4s infinite linear;
+            opacity: 0.5;
+            box-shadow: 0 0 10px var(--accent-lime);
+        }
+
+        @keyframes scan {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px white;
+            top: 65%;
+            left: 65%;
+            z-index: 5;
+            animation: ping 2s infinite;
+        }
+
+        @keyframes ping {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .compliance-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-lime);
+            border-radius: 50%;
+            box-shadow: 0 0 6px var(--accent-lime);
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="../index.html" class="back-home-btn">← BACK</a>
+    <style>
+        .back-home-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 9999;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            font-family: var(--font-main);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 100px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-home-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateX(-4px);
+        }
+    </style>
+
+    <div class="grid-overlay">
+        <div class="grid-line-v"></div>
+        <div class="grid-line-v"></div>
+        <div class="grid-line-v"></div>
+        <div class="grid-line-v"></div>
+        <div class="grid-line-h"></div>
+    </div>
+
+    <nav>
+        <div class="logo">OFFRAMP_PROTOCOL</div>
+        <div class="nav-links">
+            <a href="#" class="nav-item">Products</a>
+            <a href="#" class="nav-item">Developers</a>
+            <a href="#" class="nav-item">Compliance</a>
+            <a href="#" class="nav-item">Company</a>
+        </div>
+        <button class="cta-small">Connect Wallet</button>
+    </nav>
+
+    <main>
+        <div class="content-wrapper">
+            <div class="hero-text">
+                <div class="compliance-badge">
+                    <div class="status-dot"></div>
+                    <span class="label-technical" style="color: #fff;">FIU-REGISTERED ENTITY</span>
+                </div>
+
+                <h1>LIQUIDITY<br>SETTLEMENT</h1>
+
+                <p class="hero-sub">
+                    The compliant bridge for Web3 teams. Convert USDC to INR instantly with zero hidden fees. Send
+                    invoices, track flows, and settle directly to local banks.
+                </p>
+
+                <div class="stats-row">
+                    <div class="stat-block">
+                        <div class="label-technical">AVG SETTLEMENT</div>
+                        <h4 class="value-mono">4.2s</h4>
+                    </div>
+                    <div class="stat-block">
+                        <div class="label-technical">SUCCESS RATE</div>
+                        <h4 class="value-mono">99.9%</h4>
+                    </div>
+                    <div class="stat-block">
+                        <div class="label-technical">TOTAL VOLUME</div>
+                        <h4 class="value-mono">$420M+</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="converter-container">
+                <div class="radar-bg"></div>
+                <div class="acid-arc"></div>
+                <div class="acid-arc-sharp"></div>
+                <div class="radar-ring ring-1"></div>
+                <div class="radar-ring ring-2"></div>
+                <div class="radar-ring ring-3"></div>
+                <div class="scanner"></div>
+                <div class="dot"></div>
+
+                <div class="hud-label hl-top">REAL-TIME EXECUTION</div>
+                <div class="hud-label hl-right">LIQUIDITY DEPTH</div>
+                <div class="hud-label hl-bottom">NETWORK STATUS: OPTIMAL</div>
+                <div class="hud-label hl-left">FIAT GATEWAY</div>
+
+                <div class="converter-card">
+                    <div class="input-group">
+                        <div class="input-row">
+                            <span class="label-technical">YOU SEND</span>
+                            <span class="label-technical">BAL: 4,200.00</span>
+                        </div>
+                        <div class="input-row">
+                            <input type="text" class="currency-input" value="1,000">
+                            <span class="currency-badge">USDC</span>
+                        </div>
+                    </div>
+
+                    <div class="divider-icon">
+                        <div class="divider-line"></div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-row">
+                            <span class="label-technical">YOU RECEIVE</span>
+                            <span class="label-technical">RATE: 83.45</span>
+                        </div>
+                        <div class="input-row">
+                            <input type="text" class="currency-input" value="83,450" readonly=""
+                                style="color: var(--accent-lime);">
+                            <span class="currency-badge">INR</span>
+                        </div>
+                    </div>
+
+                    <div style="height: 1px; background: #222; margin: 8px 0;"></div>
+
+                    <div class="input-row">
+                        <span class="label-technical">NETWORK FEE</span>
+                        <span class="label-technical" style="color: #fff;">$0.00</span>
+                    </div>
+
+                    <button class="btn-primary">
+                        Initiate Offramp
+                        <div class="btn-arrow">➜</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const rateDisplay = document.querySelector('input[readonly]');
+        const baseRate = 83.45;
+
+        setInterval(() => {
+            const jitter = (Math.random() * 0.04) - 0.02;
+            const newRate = (baseRate + jitter).toFixed(2);
+        }, 2000);
+    </script>
+
+</body>
+
+</html>

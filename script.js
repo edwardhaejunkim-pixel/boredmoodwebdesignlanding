@@ -161,4 +161,49 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
   statNums.forEach((el) => counterObserver.observe(el));
+
+  // --- Typing Effect for Hero ---
+  const typedEl = document.getElementById('typed-word');
+  if (typedEl) {
+    const words = ['the future.', 'alive.', 'electric.', 'inevitable.', 'home.'];
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let pauseTimeout = null;
+
+    function type() {
+      const currentWord = words[wordIndex];
+
+      if (!isDeleting) {
+        // Typing forward
+        typedEl.textContent = currentWord.substring(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === currentWord.length) {
+          // Word complete — pause then start deleting
+          pauseTimeout = setTimeout(() => {
+            isDeleting = true;
+            type();
+          }, 2200);
+          return;
+        }
+        setTimeout(type, 70 + Math.random() * 40);
+      } else {
+        // Deleting
+        typedEl.textContent = currentWord.substring(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+          isDeleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+          setTimeout(type, 400);
+          return;
+        }
+        setTimeout(type, 35 + Math.random() * 20);
+      }
+    }
+
+    // Start after the reveal animation finishes
+    setTimeout(type, 1200);
+  }
 });

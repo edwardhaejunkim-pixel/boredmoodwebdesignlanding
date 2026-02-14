@@ -32,7 +32,6 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="#services">Services</a></li>
         <li><a href="#portfolio">Work</a></li>
-        <li><a href="#process">Process</a></li>
         <li><a href="#testimonials">Clients</a></li>
         <li><a href="#contact" class="nav-cta">Start Project →</a></li>
       </ul>
@@ -45,14 +44,10 @@
   <!-- ========== HERO ========== -->
   <section id="hero">
     <div class="hero-content">
-      <p class="hero-tag reveal">
-        <span class="status-dot"></span>
-        Web Design Studio // Currently Accepting Projects
-      </p>
       <h1 class="hero-title reveal">
         We design digital<br>
         spaces that feel<br>
-        like the future.
+        like <span id="typed-word"></span><span class="typed-cursor">|</span>
       </h1>
       <p class="hero-sub reveal">
         High-converting, visually stunning experiences —<br class="hide-mobile">
@@ -62,20 +57,6 @@
         <a href="#contact" class="btn btn-primary btn-lg">Start a Project <span class="btn-arrow">→</span></a>
         <a href="#portfolio" class="btn btn-lg">View Work</a>
       </div>
-      <div class="hero-stats reveal">
-        <div class="stat">
-          <span class="stat-num">50+</span>
-          <span class="stat-label">Projects</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num">98%</span>
-          <span class="stat-label">Satisfaction</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num">3x</span>
-          <span class="stat-label">Conversion</span>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -84,7 +65,6 @@
     <div class="section-inner">
       <div class="section-header reveal">
         <h2 class="section-title">Services</h2>
-        <span class="section-count">04 capabilities</span>
       </div>
       <div class="services-grid">
         <div class="service-card reveal" id="service-web-design">
@@ -102,7 +82,7 @@
           <h3>Web Design</h3>
           <p>Custom, pixel-perfect websites that captivate visitors and drive conversions. No templates. No shortcuts.
           </p>
-          <span class="service-arrow">→</span>
+
         </div>
         <div class="service-card reveal" id="service-brand">
           <div class="service-meta">
@@ -118,7 +98,7 @@
           <h3>Brand Identity</h3>
           <p>Logo systems, color palettes, and visual languages that make your brand unforgettable across every
             touchpoint.</p>
-          <span class="service-arrow">→</span>
+
         </div>
         <div class="service-card reveal" id="service-uiux">
           <div class="service-meta">
@@ -134,7 +114,7 @@
           <h3>UI/UX Design</h3>
           <p>Research-driven interfaces that feel intuitive. We obsess over every interaction so your users don't have
             to think.</p>
-          <span class="service-arrow">→</span>
+
         </div>
         <div class="service-card reveal" id="service-dev">
           <div class="service-meta">
@@ -150,7 +130,7 @@
           <h3>Development</h3>
           <p>Lightning-fast, SEO-optimized, and built to scale. React, Next.js, and modern stacks that perform under
             pressure.</p>
-          <span class="service-arrow">→</span>
+
         </div>
       </div>
     </div>
@@ -161,7 +141,6 @@
     <div class="section-inner">
       <div class="section-header reveal">
         <h2 class="section-title">Selected Work</h2>
-        <span class="section-count">05 projects</span>
       </div>
       <div class="portfolio-grid">
         <div class="portfolio-item portfolio-large portfolio-live reveal" id="project-1">
@@ -206,88 +185,22 @@
             <a href="examples/offramp-protocol.html" class="portfolio-link">View Project →</a>
           </div>
         </div>
-        <div class="portfolio-item portfolio-live portfolio-interactive reveal" id="project-dmx">
-          <div class="portfolio-iframe-wrap">
-            <iframe src="examples/dmx-controller.html" loading="lazy" sandbox="allow-scripts"
-              title="TE-DMX Field Controller"></iframe>
-          </div>
-          <div class="portfolio-overlay portfolio-overlay-live">
-            <div class="portfolio-live-badge"><span class="status-dot"></span> Interactive</div>
-            <span class="portfolio-category">Hardware UI + Three.js</span>
-            <h3>DMX Field Controller</h3>
-            <p>Skeuomorphic lighting console with draggable faders, spring-return joystick encoders, LED toggles, and
-              live waveform display.</p>
-            <a href="examples/dmx-controller.html" class="portfolio-link">View Project →</a>
-          </div>
-        </div>
-        <div class="portfolio-item portfolio-live reveal" id="project-nullobj">
-          <div class="portfolio-iframe-wrap">
-            <iframe src="examples/null-object.html" loading="lazy" sandbox="allow-scripts"
-              title="NULL_OBJECT // ARTIFACT"></iframe>
-          </div>
-          <div class="portfolio-overlay portfolio-overlay-live">
-            <div class="portfolio-live-badge"><span class="status-dot"></span> Client Work</div>
-            <span class="portfolio-category">Brutalist + Fashion Commerce</span>
-            <h3>NULL_OBJECT</h3>
-            <p>Brutalist product page with canvas distortion grid, parallax product photography, color-blocked data
-              cells, and Archivo Black typography.</p>
-            <a href="examples/null-object.html" class="portfolio-link">View Project →</a>
-          </div>
-        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- ========== PROCESS ========== -->
-  <section id="process">
-    <div class="section-inner">
-      <div class="section-header reveal">
-        <h2 class="section-title">Process</h2>
-        <span class="section-count">04 phases</span>
-      </div>
-      <div class="process-timeline">
-        <div class="process-step reveal" id="step-discover">
-          <div class="process-num">01</div>
-          <div class="process-content">
-            <h3>Discover</h3>
-            <p>We deep-dive into your brand, audience, and goals. Strategy before pixels.</p>
-          </div>
-        </div>
-        <div class="process-step reveal" id="step-design">
-          <div class="process-num">02</div>
-          <div class="process-content">
-            <h3>Design</h3>
-            <p>High-fidelity mockups and interactive prototypes. You see it before we build it.</p>
-          </div>
-        </div>
-        <div class="process-step reveal" id="step-develop">
-          <div class="process-num">03</div>
-          <div class="process-content">
-            <h3>Develop</h3>
-            <p>Clean, performant code. Responsive on every device. Optimized for speed and SEO.</p>
-          </div>
-        </div>
-        <div class="process-step reveal" id="step-launch">
-          <div class="process-num">04</div>
-          <div class="process-content">
-            <h3>Launch</h3>
-            <p>We go live together. Post-launch support, analytics setup, and iteration.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+
 
   <!-- ========== TESTIMONIALS ========== -->
   <section id="testimonials">
     <div class="section-inner">
       <div class="section-header reveal">
         <h2 class="section-title">Client Feedback</h2>
-        <span class="section-count">03 reviews</span>
       </div>
       <div class="testimonials-grid">
         <div class="testimonial-card reveal" id="testimonial-1">
-          <div class="testimonial-stars">★★★★★</div>
+
           <blockquote>
             "They completely transformed our online presence. Within a month of launch, our leads tripled. The design is
             absolutely stunning."
@@ -301,7 +214,7 @@
           </div>
         </div>
         <div class="testimonial-card reveal" id="testimonial-2">
-          <div class="testimonial-stars">★★★★★</div>
+
           <blockquote>
             "Working with Boredmood felt like having a creative partner, not just a vendor. They understood our vision
             from day one and elevated it beyond what we imagined."
@@ -314,20 +227,7 @@
             </div>
           </div>
         </div>
-        <div class="testimonial-card reveal" id="testimonial-3">
-          <div class="testimonial-stars">★★★★★</div>
-          <blockquote>
-            "Our dashboard went from clunky to beautiful. Users actually enjoy looking at their data now. That's a
-            first."
-          </blockquote>
-          <div class="testimonial-author">
-            <div class="author-avatar">MA</div>
-            <div>
-              <strong>Marcus Allen</strong>
-              <span>CTO, Nōva Analytics</span>
-            </div>
-          </div>
-        </div>
+
       </div>
     </div>
   </section>
@@ -345,7 +245,7 @@
           <a href="mailto:edward@boredmood.studio" class="btn btn-primary btn-lg" id="cta-email">edward@boredmood.studio
             <span class="btn-arrow">→</span></a>
         </div>
-        <p class="cta-hint">or DM us — we're always online</p>
+
       </div>
     </div>
   </section>
@@ -353,34 +253,12 @@
   <!-- ========== FOOTER ========== -->
   <footer id="footer">
     <div class="footer-inner">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a href="#" class="nav-logo">
-            <span class="pill">B</span>
-            <span class="logo-accent">BORED</span>MOOD
-          </a>
-          <p>Crafting digital experiences that move people.</p>
-        </div>
-        <div class="footer-links">
-          <div class="footer-col">
-            <h4>Studio</h4>
-            <a href="#services">Services</a>
-            <a href="#portfolio">Work</a>
-            <a href="#process">Process</a>
-          </div>
-          <div class="footer-col">
-            <h4>Connect</h4>
-            <a href="mailto:edward@boredmood.studio">Email</a>
-            <a href="https://twitter.com/boredmood" target="_blank" rel="noopener">Twitter / X</a>
-            <a href="https://instagram.com/boredmood" target="_blank" rel="noopener">Instagram</a>
-          </div>
-        </div>
-      </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 Boredmood Studio. All rights reserved.</p>
-        <div class="footer-status">
-          <span class="status-dot"></span>
-          System Status: Online
+        <p>&copy; 2026 Boredmood Studio</p>
+        <div class="footer-minimal-links">
+          <a href="mailto:edward@boredmood.studio">Email</a>
+          <a href="https://twitter.com/boredmood" target="_blank" rel="noopener">Twitter / X</a>
+          <a href="https://instagram.com/boredmood" target="_blank" rel="noopener">Instagram</a>
         </div>
       </div>
     </div>

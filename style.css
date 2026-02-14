@@ -260,7 +260,6 @@ img {
    ======================================== */
 #hero {
   margin-top: 42px;
-  min-height: 90vh;
   display: flex;
   flex-direction: column;
   border-bottom: var(--border);
@@ -303,6 +302,31 @@ img {
   display: block;
 }
 
+#typed-word {
+  display: inline;
+  border-bottom: 3px solid var(--fg);
+  padding-bottom: 2px;
+}
+
+.typed-cursor {
+  display: inline-block;
+  font-weight: 300;
+  animation: blink-cursor 0.75s step-end infinite;
+  margin-left: -2px;
+}
+
+@keyframes blink-cursor {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
 .gradient-text {
   color: var(--fg);
   -webkit-text-fill-color: var(--fg);
@@ -327,7 +351,6 @@ img {
   padding: var(--grid-pad);
   display: flex;
   gap: var(--gap-md);
-  border-bottom: var(--border);
 }
 
 /* Buttons — Brutalist style */
@@ -462,8 +485,7 @@ img {
   padding: 2rem var(--grid-pad);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 320px;
+  min-height: 200px;
   background: var(--bg);
   transition: background 0.2s, color 0.2s;
   cursor: default;
@@ -850,7 +872,7 @@ img {
 
 .testimonials-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .testimonial-card {
@@ -1056,12 +1078,22 @@ img {
   text-transform: none;
 }
 
-.footer-status {
+.footer-minimal-links {
+  display: flex;
+  gap: 24px;
   font-family: var(--font-mono);
   font-size: 11px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+}
+
+.footer-minimal-links a {
+  color: var(--gray-500);
+  text-decoration: none;
+  text-transform: none;
+  transition: color 0.2s;
+}
+
+.footer-minimal-links a:hover {
+  color: var(--fg);
 }
 
 /* ========================================

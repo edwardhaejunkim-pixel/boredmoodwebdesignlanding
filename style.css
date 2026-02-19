@@ -259,7 +259,6 @@ img {
    HERO SECTION — Brutalist grid, big title
    ======================================== */
 #hero {
-  margin-top: 42px;
   display: flex;
   flex-direction: column;
   border-bottom: var(--border);
@@ -444,7 +443,6 @@ img {
 
 .section-header {
   position: sticky;
-  top: 42px;
   z-index: 50;
   background: var(--bg);
   display: flex;
@@ -795,6 +793,13 @@ img {
 .portfolio-live-badge .status-dot {
   width: 6px;
   height: 6px;
+}
+
+@media (hover: none) {
+  .portfolio-overlay-live>*:not(.portfolio-live-badge) {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ========================================
@@ -1156,15 +1161,18 @@ img {
 @media (max-width: 768px) {
   .nav-links {
     display: none;
-    position: fixed;
-    top: 42px;
+    position: absolute;
+    top: 100%;
     left: 0;
     width: 100%;
+    max-height: calc(100vh - 100%);
+    overflow-y: auto;
     background: var(--bg);
     border-bottom: var(--border);
     flex-direction: column;
     padding: var(--grid-pad);
     gap: 0;
+    z-index: 999;
   }
 
   .nav-links.open {

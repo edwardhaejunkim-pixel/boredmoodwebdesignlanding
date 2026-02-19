@@ -61,25 +61,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // --- Cursor Glow ---
-  const cursorGlow = document.getElementById('cursor-glow');
-  let mouseX = 0, mouseY = 0;
-  let glowX = 0, glowY = 0;
+  // --- Dynamic Hero Spacing ---
+  function adjustHeroSpacing() {
+    const navbar = document.getElementById('navbar');
+    const hero = document.getElementById('hero');
+    if (navbar && hero) {
+      const navHeight = navbar.offsetHeight;
+      hero.style.marginTop = navHeight + 'px';
 
-  document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-  });
-
-  function animateGlow() {
-    glowX += (mouseX - glowX) * 0.08;
-    glowY += (mouseY - glowY) * 0.08;
-    cursorGlow.style.left = glowX + 'px';
-    cursorGlow.style.top = glowY + 'px';
-    requestAnimationFrame(animateGlow);
+      // Adjust sticky section headers
+      const sectionHeaders = document.querySelectorAll('.section-header');
+      sectionHeaders.forEach(header => {
+        header.style.top = navHeight + 'px';
+      });
+    }
   }
 
-  animateGlow();
+  window.addEventListener('load', adjustHeroSpacing);
+  window.addEventListener('resize', adjustHeroSpacing);
+  adjustHeroSpacing();
 
   // --- Smooth Scroll for anchor links ---
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {

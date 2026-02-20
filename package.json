@@ -1,0 +1,13 @@
+{
+  "name": "boredmood-studio",
+  "version": "1.0.0",
+  "description": "Boredmood Studio — Premium Web Design & Digital Experiences",
+  "main": "script.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^30.2.0"
+  },
+  "license": "ISC"
+}

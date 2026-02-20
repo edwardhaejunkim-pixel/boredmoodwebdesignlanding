@@ -35,9 +35,13 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', () => {
     const currentScroll = window.pageYOffset;
     if (currentScroll > 60) {
-      navbar.classList.add('scrolled');
+      if (!navbar.classList.contains('scrolled')) {
+        navbar.classList.add('scrolled');
+      }
     } else {
-      navbar.classList.remove('scrolled');
+      if (navbar.classList.contains('scrolled')) {
+        navbar.classList.remove('scrolled');
+      }
     }
     lastScroll = currentScroll;
   }, { passive: true });
